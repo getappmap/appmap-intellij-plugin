@@ -59,6 +59,8 @@ val javaTestCompanionPlugins = listOfNotNull(
     "intellij.structuralSearch.plugin",
     // 2026.3 dissolved this one again: its library modules are no longer owned by a plugin.
     "intellij.libraries.misc.plugin".takeIf { platformVersion < 263 },
+    // 2026.3 moved the Maven resolver used by intellij.java.ui into a plugin of its own.
+    "intellij.java.aetherDependencyResolver.plugin".takeIf { platformVersion >= 263 },
     "com.intellij.copyright",
     "org.jetbrains.plugins.terminal",
     "XPathView",
@@ -171,6 +173,9 @@ allprojects {
                 // 2026.3 ships idea_rt.jar (com.intellij.rt.execution.junit.*) with the Java plugin
                 // instead of the core platform, and the platform test framework needs it to start.
                 testBundledPlugin("com.intellij.java")
+                // pty4j became a bundled plugin, too; without it the platform does not register
+                // LocalProcessService, which every OSProcessHandler needs to run a process.
+                testBundledPlugin("com.intellij.modules.pty4j")
             }
             bundledPlugin("Git4Idea")
         }
@@ -415,7 +420,7 @@ project(":") {
                 create(IntelliJPlatformType.IntellijIdeaCommunity, ideVersionFor(251)) {
                     useInstaller = !isCI // earliest supported; match the build's IDE artifact (ZIP on CI)
                 }
-                create(IntelliJPlatformType.IntellijIdea, ideVersionFor(262)) {
+                create(IntelliJPlatformType.IntellijIdea, ideVersionFor(263)) {
                     useInstaller = !isCI // latest released; match the build's IDE artifact (ZIP on CI)
                 }
             }

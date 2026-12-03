@@ -3,9 +3,10 @@ package appland.index;
 import appland.config.AppMapConfigFile;
 import appland.files.AppMapFiles;
 import com.intellij.openapi.application.ApplicationManager;
+import com.intellij.openapi.module.ModuleManager;
 import com.intellij.openapi.progress.ProcessCanceledException;
 import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectRootManager;
+import com.intellij.openapi.roots.ModuleRootManager;
 import com.intellij.openapi.vfs.VfsUtilCore;
 import com.intellij.openapi.vfs.VirtualFile;
 import com.intellij.util.concurrency.annotations.RequiresReadLock;
@@ -67,13 +68,21 @@ final class IndexUtil {
 
     /**
      * Locate appmap.yml files without index access by checking the content roots of the project.
+     * Modules which are already disposed, e.g. while they are being removed, are skipped,
+     * because accessing their content roots throws.
      */
     private static @NotNull Collection<VirtualFile> findConfigFilesWithoutIndex(@NotNull Project project) {
         var configFiles = VfsUtilCore.createCompactVirtualFileSet();
-        for (var contentRoot : ProjectRootManager.getInstance(project).getContentRoots()) {
-            var config = contentRoot.findChild(AppMapFiles.APPMAP_YML);
-            if (config != null && !config.isDirectory()) {
-                configFiles.add(config);
+        for (var module : ModuleManager.getInstance(project).getModules()) {
+            if (module.isDisposed()) {
+                continue;
+            }
+
+            for (var contentRoot : ModuleRootManager.getInstance(module).getContentRoots()) {
+                var config = contentRoot.findChild(AppMapFiles.APPMAP_YML);
+                if (config != null && !config.isDirectory()) {
+                    configFiles.add(config);
+                }
             }
         }
         return configFiles;

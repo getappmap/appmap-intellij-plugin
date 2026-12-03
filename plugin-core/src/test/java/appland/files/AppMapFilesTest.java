@@ -1,6 +1,8 @@
 package appland.files;
 
+import appland.RequiresNetwork;
 import appland.cli.AppLandCommandLineService;
+import appland.cli.TestAppLandDownloadService;
 import appland.utils.GsonUtils;
 import appland.webviews.WebviewEditorException;
 import com.google.gson.JsonArray;
@@ -12,6 +14,7 @@ import com.intellij.testFramework.fixtures.LightPlatformCodeInsightFixture4TestC
 import com.intellij.testFramework.fixtures.TempDirTestFixture;
 import com.intellij.testFramework.fixtures.impl.TempDirTestFixtureImpl;
 import org.junit.Test;
+import org.junit.experimental.categories.Category;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -75,8 +78,11 @@ public class AppMapFilesTest extends LightPlatformCodeInsightFixture4TestCase {
         assertNull(AppMapFiles.readAppMapDirConfigValue(configFile));
     }
 
+    @Category(RequiresNetwork.class)
     @Test
     public void pruneLargeAppMapFile() throws WebviewEditorException {
+        TestAppLandDownloadService.ensureDownloaded();
+
         // file with a size of roughly 2.5mb
         var appMap = myFixture.copyFileToProject("appmap/misago_threads_tests_test_threadslists_AllThreadsListTests_test_noscript_pagination.appmap.json");
         var prunedContent = AppMapFiles.loadAppMapFile(appMap, 10 * 1024 * 1024, 2 * 1024 * 1024, "1mb");
@@ -95,8 +101,11 @@ public class AppMapFilesTest extends LightPlatformCodeInsightFixture4TestCase {
         assertEquals("Empty JSON must be returned for a giant AppMap ", "{}", prunedContent);
     }
 
+    @Category(RequiresNetwork.class)
     @Test
     public void statsJson() throws ExecutionException {
+        TestAppLandDownloadService.ensureDownloaded();
+
         var appMap = myFixture.copyFileToProject("appmap/misago_threads_tests_test_threadslists_AllThreadsListTests_test_noscript_pagination.appmap.json");
         var command = AppLandCommandLineService.getInstance().createAppMapStatsCommand(appMap);
         assertNotNull(command);
