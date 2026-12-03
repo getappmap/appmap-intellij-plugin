@@ -1,5 +1,13 @@
 AppMap Plugin Changelog
 
+## [0.87.2](https://github.com/getappmap/appmap-intellij-plugin/compare/v0.87.1...v0.87.2) (2026-12-03)
+
+
+### Bug Fixes
+
+-  Opening Navie with code selected no longer logs a read access error ([e8d8f06](https://github.com/getappmap/appmap-intellij-plugin/commit/e8d8f067bce5016c572e2d9b1854488060e70990))
+-  Stop failing with NoClassDefFoundError on PyCharm 2026.3 ([63ceece](https://github.com/getappmap/appmap-intellij-plugin/commit/63ceecec7e0fb97007040b0536fc6d8a206f758e))
+
 ## [0.87.1](https://github.com/getappmap/appmap-intellij-plugin/compare/v0.87.0...v0.87.1) (2026-10-27)
 
 
