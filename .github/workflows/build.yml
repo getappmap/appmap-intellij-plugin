@@ -22,7 +22,7 @@ jobs:
                 platform_version: [ "251" ]
                 os: [ ubuntu, windows, macos ]
                 include:
-                    - platform_version: "262"  # latest released version
+                    - platform_version: "263"  # latest released version
                       os: ubuntu
 
         name: Test ${{ matrix.platform_version }} on ${{ matrix.os }}
@@ -68,7 +68,7 @@ jobs:
                   # actions/cache steps below). On a warm IDE cache the ZIP is never downloaded; this
                   # also keeps a cold run's ~1 GB ZIP out of the Gradle cache, deterministically,
                   # rather than relying on cache-cleanup to prune it on a subsequent run. Covers both
-                  # ideaIC (Community/251) and ideaIU (Ultimate/262).
+                  # ideaIC (Community/251) and ideaIU (Ultimate/263).
                   gradle-home-cache-excludes: caches/modules-2/files-2.1/com.jetbrains.intellij.idea
 
             # Restore cached AppMap/Scanner test binaries from previous runs using restore-keys.
@@ -208,7 +208,7 @@ jobs:
                   sed -i "s/^pluginVersion=.*/pluginVersion=$VERSION/" gradle.properties
 
             # Restore the OS-agnostic IDE caches populated by the test jobs. This job needs both
-            # the 251 and 262 IDEs (to build the distribution and run the verifier against each).
+            # the 251 and 263 IDEs (to build the distribution and run the verifier against each).
             # Restore-only: the test jobs own the save. Both restore into the same managed cache
             # directory; each IDE lives in its own <type>-<version> subdir, so they coexist.
             - name: Restore IntelliJ IDE cache (251)
@@ -217,11 +217,11 @@ jobs:
                   path: .intellijPlatform/ides
                   key: intellij-ide-251-${{ hashFiles('gradle-251.properties') }}
 
-            - name: Restore IntelliJ IDE cache (262)
+            - name: Restore IntelliJ IDE cache (263)
               uses: actions/cache/restore@v5
               with:
                   path: .intellijPlatform/ides
-                  key: intellij-ide-262-${{ hashFiles('gradle-262.properties') }}
+                  key: intellij-ide-263-${{ hashFiles('gradle-263.properties') }}
 
             - name: Verify Plugin Structure
               shell: bash

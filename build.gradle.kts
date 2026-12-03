@@ -420,7 +420,7 @@ project(":") {
                 create(IntelliJPlatformType.IntellijIdeaCommunity, ideVersionFor(251)) {
                     useInstaller = !isCI // earliest supported; match the build's IDE artifact (ZIP on CI)
                 }
-                create(IntelliJPlatformType.IntellijIdea, ideVersionFor(262)) {
+                create(IntelliJPlatformType.IntellijIdea, ideVersionFor(263)) {
                     useInstaller = !isCI // latest released; match the build's IDE artifact (ZIP on CI)
                 }
             }
