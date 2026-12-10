@@ -1,7 +1,3 @@
-> ### Enterprise users
->
-> If your company installs AppMap for you, some settings are already set by an administrator. Before you install AppMap or change a setting, ask your AppMap administrator, or read your company's own setup documentation, for example in Confluence.
-
 # See, review and fix code behavior before you ship it
 
 **Behavioral context for coding agents. Pictures and videos for you.**
@@ -27,6 +23,10 @@ Commit curated, sanitized Gold Traces alongside your code in `gold_traces/`. Dev
 ![Record locally, commit the key traces, agents query over MCP, compare at review, and the baseline advances after the merge](https://raw.githubusercontent.com/getappmap/appmap-intellij-plugin/main/assets/gold-traces-lifecycle.png)
 
 ## Set up AppMap for your coding agent
+
+> ### Enterprise users
+>
+> If your company installs AppMap for you, some settings are already set by an administrator. Before you install AppMap or change a setting, ask your AppMap administrator, or read your company's own setup documentation, for example in Confluence.
 
 The plugin installs and updates the AppMap command-line tools and indexes recordings locally. It is a convenient way to set up AppMap for agentic development as well as to explore behavior in JetBrains IDE.
 
