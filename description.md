@@ -1,57 +1,44 @@
+# See, review and fix code behavior before you ship it
+
+**Behavioral context for coding agents. Pictures and videos for you.**
+
+AI can write a change that passes unit tests and looks reasonable in a diff, yet behaves differently when the application runs. AppMap records actual calls, database queries, HTTP requests and exceptions, giving your coding agent evidence to investigate a change and giving you diagrams to understand what happened before you merge it.
+
+![Dependency map of a running application: services, code, and SQL, and how they connect](https://raw.githubusercontent.com/getappmap/appmap-intellij-plugin/main/assets/dependency-map.webp)
+
+## Give your coding agent runtime evidence
+
+Ask your agent to exercise the application, add integration tests for important scenarios, compare recorded behavior and investigate unexpected changes. Review the evidence for API changes, SQL impact, performance problems and unintended side effects; ask your agent to fix a finding and record the scenario again. The plugin lets you explore recordings and navigate the corresponding code in your editor.
+
+![A behavioral review of the working tree against the baseline: one medium finding, fixed during review, one trace changed](https://raw.githubusercontent.com/getappmap/appmap-intellij-plugin/main/assets/behavioral-review-card.png)
+
+*A real behavioral review: a finding was fixed and the changed behavior re-recorded during review.*
+
+## Keep what you learned with the code
+
+Commit curated, sanitized Gold Traces alongside your code in `gold_traces/`. Developers and agents can start with a shared record of approved behavior, compare a proposed change with that baseline, and update it as the team accepts new behavior. See [Gold Traces](https://appmap.io/architecture).
+
+<img src="https://raw.githubusercontent.com/getappmap/appmap-intellij-plugin/main/assets/gold-traces-workflow.png" alt="Coding agents work the branches. The Gold Traces live on main. Every change is compared against the baseline, and the baseline advances after the merge." width="420">
+
+![Record locally, commit the key traces, agents query over MCP, compare at review, and the baseline advances after the merge](https://raw.githubusercontent.com/getappmap/appmap-intellij-plugin/main/assets/gold-traces-lifecycle.png)
+
+## Set up AppMap for your coding agent
+
 > ### Enterprise users
 >
 > If your company installs AppMap for you, some settings are already set by an administrator. Before you install AppMap or change a setting, ask your AppMap administrator, or read your company's own setup documentation, for example in Confluence.
 
-# Runtime evidence for AI-assisted development
+The plugin installs and updates the AppMap command-line tools and indexes recordings locally. It is a convenient way to set up AppMap for agentic development as well as to explore behavior in JetBrains IDE.
 
-### See how every change behaves before it merges, in your JetBrains IDE
+Install the [AppMap plugin](https://plugins.jetbrains.com/plugin/16701-appmap) and open your project. The plugin supplies the AppMap CLI and maintains the local recording index, making it a convenient starting point for agentic AppMap workflows. Install the [AppMap skills](https://github.com/getappmap/skills) for your coding agent and connect it to the local AppMap MCP server. For Claude Code, use the CLI available on your PATH and run `claude mcp add appmap -- appmap query mcp`. For other MCP clients, configure the `appmap` command with arguments `query`, `mcp`.
 
-AI tools generate code changes faster than anyone can read them. A diff shows what the code says, not which calls, queries, and side effects occurred when it ran. AppMap records your application while it runs and turns the recording into diagrams for you and data your coding agent queries over MCP. The review is based on what the code did.
+The [AppMap skills](https://github.com/getappmap/skills) guide your agent through recording, configuring what is recorded, maintaining Gold Traces, behavioral review and drawing sequence diagrams. Ask your agent: **Set up AppMap for this repository, record an integration scenario, and show me how the application behaves.**
 
-<img src="https://raw.githubusercontent.com/getappmap/appmap-intellij-plugin/main/assets/gold-traces-workflow.png" alt="Coding agents work the branches. The Gold Traces live on main. Every change is compared against the baseline, and the baseline advances after the merge." width="420">
+To connect a separate MCP client, see the [MCP reference](https://appmap.io/docs/reference/appmap-mcp.html). Prefer to work without an editor? Follow the [CLI quickstart](https://appmap.io/cli-quickstart). See the [AppMap website](https://appmap.io) for examples, diagrams and videos.
 
-## Key benefits of this plugin
+## Keep runtime evidence local
 
-### The plugin stores and configures AppMap on your machine
-
-The plugin installs the AppMap command-line tools, keeps them updated, and stores and indexes every recording locally, so the MCP server always has fresh data to serve. You can use AppMap entirely through your coding agent: record by running your tests, then ask questions from your chat. The AppMap skills for coding agents configure your repository:
-
--   [`appmap-record`](https://github.com/getappmap/skills/tree/main/appmap-record) turns on recording.
--   [`appmap-label`](https://github.com/getappmap/skills/tree/main/appmap-label) tunes what gets recorded.
--   [`appmap-gold-traces`](https://github.com/getappmap/skills/tree/main/appmap-gold-traces) keeps the Gold Trace set.
--   [`appmap-review`](https://github.com/getappmap/skills/tree/main/appmap-review) runs the behavioral review.
-
-### Store behavior with the code
-
-Gold Traces are the runtime behaviors a team has approved, committed in the `gold_traces/` directory alongside the code. A developer or coding agent opening the repository starts with the same Gold Traces: behavior that cannot be inferred from the source, current at every commit, and the baseline every change is verified against. Every trace is sanitized before it is committed. See [Gold Traces on appmap.io](https://appmap.io/architecture).
-
-![Record locally, commit the key traces, agents query over MCP, compare at review, and the baseline advances after the merge](https://raw.githubusercontent.com/getappmap/appmap-intellij-plugin/main/assets/gold-traces-lifecycle.png)
-
-Found a `gold_traces/` directory in a repository? Someone on the team keeps runtime behavior versioned with the code. This plugin reads those traces as diagrams, and your coding agent can query them over MCP.
-
-## The value of AppMap data to AI coding
-
-### Understand AI-generated code before you ship it
-
-An AI assistant can change hundreds of lines in one pull request. AppMap shows you the behavior of the change as diagrams: which functions ran, which SQL queries were made, which HTTP requests were handled, and where exceptions came from. Your coding agent reads the same evidence over MCP. It often has no application environment, database, or credentials, so it works from the recorded behavior, which it can query but does not create. AppMap works with Claude Code, Cursor, GitHub Copilot, Windsurf, and any MCP-capable coding agent.
-
-![Dependency map of a running application: services, code, and SQL, and how they connect](https://raw.githubusercontent.com/getappmap/appmap-intellij-plugin/main/assets/dependency-map.webp)
-
-### Review code changes in a new way
-
-Ask your coding agent for a behavioral review: a review of the change that uses AppMap recordings, not just the diff. It compares the change against the recorded baseline and reports what the change did when it ran: API changes and drift, SQL impact, security-affecting paths, unexpected side effects, and performance changes.
-
-![A behavioral review of the working tree against the baseline: one medium finding, fixed during review, one trace changed](https://raw.githubusercontent.com/getappmap/appmap-intellij-plugin/main/assets/behavioral-review-card.png)
-
-*A real review of one change, from one of our own production applications. The fix was applied and re-recorded during the review.*
-
-### Nothing leaves your machine, or your repository
-
-AppMap has no cloud data plane. Recording and the MCP server run in your development environment, and AppMap data is saved as files in your project. Gold Traces go only where your repository goes. Usage telemetry is separate and can be routed to your own systems or disabled. See the [security disclosure](https://appmap.io/security).
-
-## Set up your coding agent
-
-The AppMap MCP server gives your agent 13 read-only query tools, including `get_call_tree`, `find_calls`, `find_queries`, and `find_requests`. In Claude Code, run `claude mcp add appmap -- appmap query mcp`. For another agent, add `"appmap": { "command": "appmap", "args": ["query", "mcp"] }` to its MCP servers configuration. See the [AppMap MCP server reference](https://appmap.io/docs/reference/appmap-mcp.html). AppMap also includes its own chat, Navie, which answers questions from the same evidence without leaving the IDE ([Navie command reference](https://appmap.io/docs/using-navie-ai/navie-commands.html)).
+Recording, indexing and querying run in your development environment. AppMap has no cloud data plane for recordings. Gold Traces go where your repository goes; your coding agent's own data-handling policy still applies. Usage telemetry is separate. See [security and data handling](https://appmap.io/security-faq).
 
 ## Requirements and Use
 
@@ -76,12 +63,14 @@ Refer to the [AppMap documentation](https://appmap.io/docs/appmap-docs.html) for
 
 3. **Record your app** by running your tests, or use the "Start with AppMap" menu item ([docs](https://appmap.io/docs/get-started-with-appmap/making-appmap-data.html)).
 
-4. **Connect your coding agent** using the setup above.
+4. **Connect your coding agent** using the agent setup instructions above.
 
 ## Licensing and Security
 
-[Open source MIT license](https://github.com/getappmap/appmap-intellij-plugin/blob/develop/LICENSE) | [Terms and conditions](https://appmap.io/community/terms-and-conditions.html)
+[Open source MIT license](https://github.com/getappmap/appmap-intellij-plugin/blob/main/LICENSE) | [Terms and conditions](https://appmap.io/community/terms-and-conditions)
 
 To learn more about the security of AppMap, and how your data is used, see the AppMap [security disclosure](https://appmap.io/security).
 
-There is [no fee](https://appmap.io/pricing) for personal use of AppMap. Pricing for premium features and integrations is listed on [AppMap's Pricing Page](https://appmap.io/pricing).
+AppMap is free for personal use. See [current pricing and support options](https://appmap.io/pricing) for organizations.
+
+*Note: Navie is being deprecated in favor of AppMap skills for your preferred coding agent.*
