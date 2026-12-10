@@ -30,7 +30,7 @@ Commit curated, sanitized Gold Traces alongside your code in `gold_traces/`. Dev
 
 The plugin installs and updates the AppMap command-line tools and indexes recordings locally. It is a convenient way to set up AppMap for agentic development as well as to explore behavior in JetBrains IDE.
 
-Install the plugin and open your project. The plugin supplies the AppMap CLI and maintains the local recording index, making it a convenient starting point for agentic AppMap workflows. Install the [AppMap skills](https://github.com/getappmap/skills) for your coding agent and connect it to the local AppMap MCP server. For Claude Code, use the CLI available on your PATH and run `claude mcp add appmap -- appmap query mcp`. For other MCP clients, configure the `appmap` command with arguments `query`, `mcp`.
+Install the [AppMap plugin](https://plugins.jetbrains.com/plugin/16701-appmap) and open your project. The plugin supplies the AppMap CLI and maintains the local recording index, making it a convenient starting point for agentic AppMap workflows. Install the [AppMap skills](https://github.com/getappmap/skills) for your coding agent and connect it to the local AppMap MCP server. For Claude Code, use the CLI available on your PATH and run `claude mcp add appmap -- appmap query mcp`. For other MCP clients, configure the `appmap` command with arguments `query`, `mcp`.
 
 The [AppMap skills](https://github.com/getappmap/skills) guide your agent through recording, configuring what is recorded, maintaining Gold Traces, behavioral review and drawing sequence diagrams. Ask your agent: **Set up AppMap for this repository, record an integration scenario, and show me how the application behaves.**
 
@@ -38,7 +38,7 @@ To connect a separate MCP client, see the [MCP reference](https://appmap.io/docs
 
 ## Keep runtime evidence local
 
-Recording, indexing and querying run in your development environment. AppMap has no cloud data plane for recordings. Gold Traces go where your repository goes; your coding agent's own data-handling policy still applies. Usage telemetry is separate. See [security and data handling](https://appmap.io/security).
+Recording, indexing and querying run in your development environment. AppMap has no cloud data plane for recordings. Gold Traces go where your repository goes; your coding agent's own data-handling policy still applies. Usage telemetry is separate. See [security and data handling](https://appmap.io/security-faq).
 
 ## Requirements and Use
 
@@ -67,10 +67,10 @@ Refer to the [AppMap documentation](https://appmap.io/docs/appmap-docs.html) for
 
 ## Licensing and Security
 
-[Open source MIT license](https://github.com/getappmap/appmap-intellij-plugin/blob/main/LICENSE) | [Terms and conditions](https://appmap.io/community/terms-and-conditions.html)
+[Open source MIT license](https://github.com/getappmap/appmap-intellij-plugin/blob/main/LICENSE) | [Terms and conditions](https://appmap.io/community/terms-and-conditions)
 
 To learn more about the security of AppMap, and how your data is used, see the AppMap [security disclosure](https://appmap.io/security).
 
-There is [no fee](https://appmap.io/pricing) for personal use of AppMap. Pricing for premium features and integrations is listed on [AppMap's Pricing Page](https://appmap.io/pricing).
+AppMap is free for personal use. See [current pricing and support options](https://appmap.io/pricing) for organizations.
 
 *Note: Navie is being deprecated in favor of AppMap skills for your preferred coding agent.*
